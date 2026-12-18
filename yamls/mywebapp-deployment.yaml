@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gowebapp
+  labels:
+    app: gowebapp
+    tier: frontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: gowebapp
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        app: gowebapp
+        tier: frontend
+    spec:
+      containers:
+      - name: gowebapp
+        env:
+        - name: MYSQL_ROOT_PASSWORD
+          value: mypassword
+        image: quay.io/vishvas77/metlife-dec2026-frontend:v1 # change the image
+        ports:
+        - containerPort: 80
+

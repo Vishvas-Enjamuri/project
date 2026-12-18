@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: gowebapp-mysql
+    tier: backend
+  name: gowebapp-mysql
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: gowebapp-mysql
+      tier: backend
+  template:
+    metadata:
+      labels:
+        app: gowebapp-mysql
+        tier: backend
+    spec:
+      containers:
+      - name: gowebapp-mysql
+        env:
+        - name: MYSQL_ROOT_PASSWORD
+          value: mypassword
+        image: quay.io/vishvas77/metlife-dec2026-backend:v1  # change image name
+        ports:
+        - containerPort: 3306
+        volumeMounts:
+        - name: mysql # name of volume should match claimName volume
+          mountPath: /var/lib/mysql # mount inside of contianer
+  volumeClaimTemplates:
+    - metadata:
+        name: mysql
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: nfs-client
+        resources:
+          requests:
+            storage: 1Gi
